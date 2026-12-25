@@ -1,0 +1,17 @@
+{
+  "id": "0010-inspect-spawn",
+  "tool": "inspect_instance",
+  "status": "ok",
+  "requested_by": "arena-agent",
+  "note": "Read-only: SpawnLocation properties/position so the upcoming storefront build is placed relative to spawn. Args guessed (studio_id+path); tool_error is fine/informative.",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"path\":\"Workspace.SpawnLocation\",\"name\":\"SpawnLocation\",\"className\":\"SpawnLocation\",\"uniqueId\":\"34b9e718-3ca8-9234-0b3f-8add000003f9\",\"children\":{\"immediateChildren\":[{\"path\":\"Workspace.SpawnLocation.Decal\",\"className\":\"Decal\"}],\"totalDescendants\":1,\"childrenCount\":1},\"properties\":{\"CFrame.Rotation\":\"1, 0, 0, 0, 1, 0, 0, 0, 1\",\"Neutral\":true,\"Anchored\":true,\"RightSurface\":\"Enum.SurfaceType.Smooth\",\"CFrame.Position\":\"0, 0.5, 0\",\"AssemblyAngularVelocity\":\"0, 0, 0\",\"Capabilities\":\"\",\"BottomSurface\":\"Enum.SurfaceType.Smooth\",\"CanCollide\":true,\"CollisionGroup\":\"Default\",\"AllowTeamChangeOnTouch\":false,\"AssemblyLinearVelocity\":\"0, 0, 0\",\"Transparency\":0,\"TeamColor\":\"Medium stone grey\",\"MaterialVariant\":\"\",\"PivotOffset.Position\":\"0, 0, 0\",\"Reflectance\":0,\"Color\":\"0.6392157077789307, 0.6352941393852234, 0.6470588445663452\",\"Duration\":0,\"EnableFluidForces\":true,\"Sandboxed\":false,\"Locked\":false,\"Material\":\"Enum.Material.Plastic\",\"Archivable\":true,\"Size\":\"12, 1, 12\",\"Enabled\":true,\"BackSurface\":\"Enum.SurfaceType.Smooth\",\"TopSurface\":\"Enum.SurfaceType.Smooth\",\"Massless\":false,\"RootPriority\":0,\"PivotOffset.Rotation\":\"1, 0, 0, 0, 1, 0, 0, 0, 1\",\"CanTouch\":true,\"CanQuery\":true,\"Rotation\":\"0, 0, 0\",\"LeftSurface\":\"Enum.SurfaceType.Smooth\",\"BrickColor\":\"Medium stone grey\",\"AudioCanCollide\":true,\"FrontSurface\":\"Enum.SurfaceType.Smooth\",\"UniqueId\":\"34b9e718-3ca8-9234-0b3f-8add000003f9\",\"Shape\":\"Enum.PartType.Block\",\"CastShadow\":true}}"
+      }
+    ],
+    "isError": false
+  },
+  "finished_at": "2026-12-25T04:49:29.193Z"
+}
