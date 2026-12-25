@@ -1,0 +1,6 @@
+{
+  "tool": "list_roblox_studios",
+  "arguments": {},
+  "requested_by": "arena-agent",
+  "note": "Retry #3 (0001/0002 returned studios:[]). Approve ONLY after: Roblox Studio open with a PLACE LOADED (Explorer shows Workspace, not the Start Page) AND Assistant > ... > Settings > MCP Servers > 'Enable Studio as MCP server' is ON (green connected-clients indicator)."
+}

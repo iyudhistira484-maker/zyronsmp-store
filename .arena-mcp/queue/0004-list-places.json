@@ -1,0 +1,6 @@
+{
+  "tool": "list_place",
+  "arguments": {},
+  "requested_by": "arena-agent",
+  "note": "Read-only diagnostic: list places/templates the MCP server can see. Args guessed empty; a tool_error here is fine and informative (it reveals the expected parameters). Approve together with 0003 after the Studio checklist."
+}
