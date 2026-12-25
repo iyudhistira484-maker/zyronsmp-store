@@ -119,3 +119,17 @@ test('--approve-all is an alias for --yes (auto-approves without a TTY)', async 
   assert.equal(readResult(dir, '0007-alias').status, 'ok');
   assert.equal(readResult(dir, '0008-alias').status, 'ok');
 });
+
+test('__list_tools meta-request returns the full tools/list schemas', async () => {
+  const dir = makeProject();
+  queue(dir, '0009-list-tools', { tool: '__list_tools', arguments: {}, requested_by: 'test' });
+  const run = await runBridge(['--once', '--yes'], dir);
+  assert.equal(run.code, 0, `${run.stdout}\n${run.stderr}`);
+  const result = readResult(dir, '0009-list-tools');
+  assert.equal(result.status, 'ok');
+  assert.equal(result.tool, '__list_tools');
+  const names = result.result.tools.map((t) => t.name);
+  assert.ok(names.includes('list_roblox_studios'));
+  const luau = result.result.tools.find((t) => t.name === 'execute_luau');
+  assert.deepEqual(luau.inputSchema.required, ['code', 'datamodel_type', 'studio_id']);
+});

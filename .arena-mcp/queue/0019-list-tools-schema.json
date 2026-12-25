@@ -1,0 +1,6 @@
+{
+  "tool": "__list_tools",
+  "arguments": {},
+  "requested_by": "arena-agent",
+  "note": "Meta-request handled by the bridge itself (not a Studio tool call): dump the full tools/list including input schemas, so the arena agent can call generate_mesh / wait_job_finished / screen_capture with exact argument names for Phase 2 (crystal prop). Requires the updated bridge code: stop the bridge, git pull, restart."
+}

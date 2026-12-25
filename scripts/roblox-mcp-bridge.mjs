@@ -152,6 +152,11 @@ class McpStdioClient {
 // ---------------------------------------------------------------------------
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
+// Meta tool name: handled by the bridge itself (never sent to Studio). Returning
+// the server's full tools/list lets the requesting agent learn exact argument
+// names/schemas for tools it has not called yet (e.g. generate_mesh).
+const META_LIST_TOOLS = '__list_tools';
+
 function isPlainObject(v) {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
@@ -224,7 +229,7 @@ async function processQueue({ queueDir, resultsDir, client, opts, ask }) {
     }
 
     try {
-      const result = await client.callTool(req.tool, req.arguments ?? {});
+      const result = req.tool === META_LIST_TOOLS ? await client.listTools() : await client.callTool(req.tool, req.arguments ?? {});
       finish({
         id,
         tool: req.tool,
