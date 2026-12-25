@@ -1,0 +1,17 @@
+{
+  "id": "0004-list-places",
+  "tool": "list_place",
+  "status": "tool_error",
+  "requested_by": "arena-agent",
+  "note": "Read-only diagnostic: list places/templates the MCP server can see. Args guessed empty; a tool_error here is fine and informative (it reveals the expected parameters). Approve together with 0003 after the Studio checklist.",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Missing required argument: source"
+      }
+    ],
+    "isError": true
+  },
+  "finished_at": "2026-12-25T04:42:33.129Z"
+}
