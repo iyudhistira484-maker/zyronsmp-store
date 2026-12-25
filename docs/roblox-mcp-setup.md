@@ -31,7 +31,12 @@ A cloud agent like Arena is still useful **without** a live connection, via this
 the agent writes Luau/files in this repo → you pull on your PC and sync with
 [Rojo](https://rojo.space) into Studio (or paste a script) → you playtest and paste the
 Output/errors back → the agent fixes the code. For direct, live control of Studio
-(`list_roblox_studios`, `execute_luau`, playtest, screenshots), use a local client above.
+(`list_roblox_studios`, `execute_luau`, playtest, screenshots), use a local client above —
+or use this repo's Git-queue bridge (`scripts/roblox-mcp-bridge.mjs`, see
+[arena-mcp-bridge.md](arena-mcp-bridge.md)): the cloud agent queues tool calls in
+`.arena-mcp/queue/`, a script **on your PC** runs them against Studio's MCP server after
+your approval and commits results back. That is the only route that works for agents
+like Arena, which have no remote-MCP connector and restricted network egress.
 
 ## 1. Enable it in Studio (you must do this part yourself)
 

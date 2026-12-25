@@ -41,6 +41,24 @@ Roblox project with AI tooling fully installed:
 
 Full guide, per-client notes, tool list, and troubleshooting: **[docs/roblox-mcp-setup.md](docs/roblox-mcp-setup.md)**
 
+### Using a cloud agent (Arena) with your local Studio — the Git-queue bridge
+
+Cloud agents can't reach the local stdio MCP server directly, but they can
+queue tool calls in this repo: the agent commits `.arena-mcp/queue/<id>.json`
+and pushes; `scripts/roblox-mcp-bridge.mjs` **on your PC** prompts you to
+approve each call, runs it against Studio's MCP server, and commits the
+result back to `.arena-mcp/results/` for the agent to read. No public ports
+or tunnels. Try the queued smoke test (`0001-ping` → `list_roblox_studios`):
+
+```bash
+npm run bridge:check   # verify the bridge can handshake with Studio's MCP
+npm run bridge         # watch mode (or: npm run bridge:once)
+```
+
+Full loop, formats, and security model: **[docs/arena-mcp-bridge.md](docs/arena-mcp-bridge.md)**
+(read the security section — anyone who can push here can queue Luau on the
+bridge PC, hence the per-request approval prompt by default).
+
 ### Optionally: Roblox's official agent plugin instead of hand-registering
 
 - **Claude Code:** run `/plugin`, search **Roblox Studio**, install it.
@@ -60,6 +78,7 @@ if Studio tools appear twice, remove the hand-added `Roblox_Studio` entry
 | `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `.gemini/settings.json`, `.codex/config.toml` | `Roblox_Studio` MCP server entries (portable Node-launcher versions; `npm run mcp:setup` rewrites them to Studio's real binary) |
 | `tools/roblox-studio-mcp.mjs` | Cross-platform launcher: finds `StudioMCP` (macOS) / `mcp.bat` (Windows) and proxies stdio. Override with `ROBLOX_STUDIO_MCP_PATH` |
 | `scripts/setup-roblox-mcp.mjs` (+ `.sh` / `.ps1` wrappers) | `--check` status report, `--dry-run` preview, default: register the server with all clients above |
+| `scripts/roblox-mcp-bridge.mjs`, `.arena-mcp/queue/` + `results/` | Cloud-agent bridge: Arena queues MCP calls in git, this script (your PC, approval prompt) runs them in Studio and commits results back. See [docs/arena-mcp-bridge.md](docs/arena-mcp-bridge.md) |
 | `.claude/skills/`, `.agents/skills/` | 24 skills each — start a new agent session so they are discovered |
 | `default.project.json`, `src/` | Optional [Rojo](https://rojo.space) layout (`src/server`, `src/client`, `src/shared`) if you prefer file-based sync over editing inside Studio via MCP |
 
@@ -78,7 +97,10 @@ if Studio tools appear twice, remove the hand-added `Roblox_Studio` entry
 npm run mcp:setup     # register Roblox_Studio with all configured clients
 npm run mcp:check     # is Studio's MCP binary present? are clients registered? skills count?
 npm run mcp:studio    # run Studio's MCP server directly (stdio; used by the launcher configs)
-npm test              # launcher resolution tests (node --test)
+npm run bridge:check  # bridge: handshake with Studio MCP + list its tools (your PC)
+npm run bridge        # bridge watch mode: run queued cloud-agent calls in Studio
+npm run bridge:once   # bridge: process the queue once, then exit
+npm test              # launcher + bridge tests (node --test, fake MCP server)
 ```
 
 ## Security — read this

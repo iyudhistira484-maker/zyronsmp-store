@@ -8,7 +8,10 @@
     "mcp:setup": "node scripts/setup-roblox-mcp.mjs",
     "mcp:check": "node scripts/setup-roblox-mcp.mjs --check",
     "mcp:studio": "node tools/roblox-studio-mcp.mjs",
-    "test": "node --test tools/roblox-studio-mcp.test.mjs"
+    "bridge": "node scripts/roblox-mcp-bridge.mjs",
+    "bridge:once": "node scripts/roblox-mcp-bridge.mjs --once",
+    "bridge:check": "node scripts/roblox-mcp-bridge.mjs --check",
+    "test": "node --test tools/roblox-studio-mcp.test.mjs tools/roblox-mcp-bridge.test.mjs"
   },
   "engines": {
     "node": ">=18"
