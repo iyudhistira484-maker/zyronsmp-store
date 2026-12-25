@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "Roblox_Studio": {
+      "command": "node",
+      "args": ["${CLAUDE_PROJECT_DIR}/tools/roblox-studio-mcp.mjs"]
+    }
+  }
+}

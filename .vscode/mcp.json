@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "Roblox_Studio": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/tools/roblox-studio-mcp.mjs"]
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# src/shared — Rojo syncs this folder to ReplicatedStorage.Shared.
+# ModuleScripts here are require()-able from both server and client.

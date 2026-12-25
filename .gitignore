@@ -1,0 +1,20 @@
+# Node (only used for the MCP launcher/setup scripts)
+node_modules/
+
+# Roblox Studio / Rojo build artifacts — never commit places or binaries
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+sourcemap.json
+Packages/
+packages/
+
+# Installer backups (e.g. claude_desktop_config.json.bak)
+*.bak
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+*.code-workspace

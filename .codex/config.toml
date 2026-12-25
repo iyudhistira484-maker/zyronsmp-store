@@ -1,0 +1,7 @@
+# Codex project config — Roblox Studio MCP server (built into Roblox Studio).
+# This portable entry uses the Node launcher in tools/. Running
+# `npm run mcp:setup` rewrites it to call Studio's binary directly.
+# Docs: https://create.roblox.com/docs/studio/mcp
+[mcp_servers.Roblox_Studio]
+command = "node"
+args = ["tools/roblox-studio-mcp.mjs"]
