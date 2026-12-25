@@ -9,6 +9,7 @@
     "mcp:check": "node scripts/setup-roblox-mcp.mjs --check",
     "mcp:studio": "node tools/roblox-studio-mcp.mjs",
     "bridge": "node scripts/roblox-mcp-bridge.mjs",
+    "bridge:auto": "node scripts/roblox-mcp-bridge.mjs --approve-all",
     "bridge:once": "node scripts/roblox-mcp-bridge.mjs --once",
     "bridge:check": "node scripts/roblox-mcp-bridge.mjs --check",
     "test": "node --test tools/roblox-studio-mcp.test.mjs tools/roblox-mcp-bridge.test.mjs"

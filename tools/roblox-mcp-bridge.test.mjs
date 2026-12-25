@@ -109,3 +109,13 @@ test('already-processed requests are not re-run', async () => {
   assert.equal(second.code, 0, `${second.stdout}\n${second.stderr}`);
   assert.deepEqual(readResult(dir, '0006-once'), first);
 });
+
+test('--approve-all is an alias for --yes (auto-approves without a TTY)', async () => {
+  const dir = makeProject();
+  queue(dir, '0007-alias', { tool: 'list_roblox_studios', arguments: {} });
+  queue(dir, '0008-alias', { tool: 'list_roblox_studios', arguments: {} });
+  const run = await runBridge(['--once', '--approve-all'], dir);
+  assert.equal(run.code, 0, `${run.stdout}\n${run.stderr}`);
+  assert.equal(readResult(dir, '0007-alias').status, 'ok');
+  assert.equal(readResult(dir, '0008-alias').status, 'ok');
+});

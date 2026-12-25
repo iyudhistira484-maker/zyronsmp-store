@@ -50,8 +50,13 @@ can run Luau in your open place.
   push access exactly like “can run Luau in my open Studio place”, because
   that is literally what a queued `execute_luau` does.
 - **Approval by default:** each request prints tool + arguments and waits
-  for `[y/N]` in your terminal. `--yes` disables the prompt — only use it
-  on a private repo/branch with collaborators you fully trust.
+  for `[y/N/a]` in your terminal (`y` = this one, `a` = approve-all for the
+  rest of this bridge run, then the prompt stops appearing). Starting with
+  `--yes` / `--approve-all` (or `npm run bridge:auto`) skips prompts from
+  the first request. Only use auto-approve on a repo/branch you fully
+  trust: anyone with push access can then run tools (including
+  `execute_luau`) in your open place without you seeing a prompt. Restart
+  the bridge without the flag (or without pressing `a`) to prompt again.
 - **Tool allowlist:** `--allow=list_roblox_studios,script_read,...` rejects
   every other tool before approval. Start read-only while testing.
 - **Results are committed:** script contents, DataModel details, and Output
@@ -79,7 +84,8 @@ There's already a queued smoke test to try (`0001-ping` →
 `.arena-mcp/results/0001-ping.result.json` will name your open place(s) and
 their `studio_id`s — the agent uses that id in every later call.
 
-Useful flags: `--yes`, `--allow=a,b`, `--no-push` (results stay local),
+Useful flags: `--yes`/`--approve-all` (or answering `a` at a prompt),
+`npm run bridge:auto`, `--allow=a,b`, `--no-push` (results stay local),
 `--interval=5` (poll seconds), `--timeout=30` (per-call seconds; raise for
 asset generation), `--studio-mcp-path=...` (non-standard Studio install).
 

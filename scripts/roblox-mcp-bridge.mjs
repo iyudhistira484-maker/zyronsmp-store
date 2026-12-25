@@ -15,7 +15,8 @@
  *
  * It only runs while you run it, with Studio open. Nothing listens on the
  * network. Anyone who can push to this repo/branch can queue requests, so
- * the default is an interactive [y/N] approval per request — use `--yes`
+ * the default is an interactive [y/N/a] approval per request ("a" =
+ * approve-all for the rest of this run only) — use `--yes`/`--approve-all`
  * only on a repo/branch you fully trust, and `--allow=tool1,tool2` to
  * restrict which tools may run at all. See docs/arena-mcp-bridge.md.
  *
@@ -26,7 +27,9 @@
  *   npm run bridge:check / bridge:once / bridge   same via package.json
  *
  * Options:
- *   --yes                    auto-approve queued requests (no prompt)
+ *   --yes, --approve-all     auto-approve queued requests (no prompt);
+ *                            at a prompt, answering "a" does the same for
+ *                            the rest of this run only
  *   --allow=a,b,c            only these MCP tools may run
  *   --no-push                write results locally, don't commit/push them
  *   --interval=5             watch-mode poll interval, seconds (default 5)
@@ -206,11 +209,18 @@ async function processQueue({ queueDir, resultsDir, client, opts, ask }) {
     let approved = opts.yes;
     if (!approved) {
       if (!ask) {
-        console.log(`[bridge] ${id} pending approval: run in a terminal to approve, or restart with --yes. Request: ${summary}`);
+        console.log(`[bridge] ${id} pending approval: run in a terminal to approve, or restart with --yes/--approve-all. Request: ${summary}`);
         skipped.push(id);
         continue;
       }
-      approved = await ask(`[bridge] Approve MCP call ${summary}? [y/N] `);
+      const answer = await ask(`[bridge] Approve MCP call ${summary}? [y/N/a=all remaining this run] `);
+      if (answer === 'all') {
+        opts.yes = true; // auto-approve everything else in this bridge run
+        approved = true;
+        console.log('[bridge] Auto-approve ON for the rest of this run (you pressed "a"). Restart the bridge without it to prompt per request again.');
+      } else {
+        approved = answer === 'yes';
+      }
     }
 
     try {
@@ -283,7 +293,7 @@ function parseArgs(argv) {
   for (const arg of argv) {
     if (arg === '--check') opts.check = true;
     else if (arg === '--once') opts.once = true;
-    else if (arg === '--yes') opts.yes = true;
+    else if (arg === '--yes' || arg === '--approve-all' || arg === '--auto-approve-all') opts.yes = true;
     else if (arg === '--no-push') opts.noPush = true;
     else if (arg === '--help' || arg === '-h') opts.help = true;
     else if (arg.startsWith('--allow=')) opts.allow = new Set(arg.slice('--allow='.length).split(',').map((s) => s.trim()).filter(Boolean));
@@ -301,7 +311,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (opts.help) {
-    console.log('Usage: node scripts/roblox-mcp-bridge.mjs [--check|--once] [--yes] [--allow=a,b] [--no-push] [--interval=5] [--timeout=30]');
+    console.log('Usage: node scripts/roblox-mcp-bridge.mjs [--check|--once] [--yes|--approve-all] [--allow=a,b] [--no-push] [--interval=5] [--timeout=30]');
     return;
   }
   const scriptDir = dirname(fileURLToPath(import.meta.url));
@@ -324,7 +334,10 @@ async function main() {
   let rl = null;
   if (process.stdin.isTTY) {
     rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-    ask = (prompt) => new Promise((res) => rl.question(prompt, (answer) => res(/^y(es)?$/i.test(answer.trim()))));
+    ask = (prompt) => new Promise((res) => rl.question(prompt, (answer) => {
+      const a = answer.trim().toLowerCase();
+      res(/^a(ll)?$/.test(a) ? 'all' : /^y(es)?$/.test(a) ? 'yes' : 'no');
+    }));
   }
 
   const cleanup = () => {
