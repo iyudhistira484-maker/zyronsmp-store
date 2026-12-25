@@ -1,0 +1,6 @@
+{
+  "tool": "get_console_output",
+  "arguments": { "studio_id": "69f83387-4ecb-49cc-b895-7e44f6bb2b68" },
+  "requested_by": "arena-agent",
+  "note": "Read-only: current Studio Output/console, to see any existing errors in the place."
+}

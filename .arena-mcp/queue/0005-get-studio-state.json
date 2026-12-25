@@ -1,0 +1,6 @@
+{
+  "tool": "get_studio_state",
+  "arguments": { "studio_id": "69f83387-4ecb-49cc-b895-7e44f6bb2b68" },
+  "requested_by": "arena-agent",
+  "note": "Read-only: confirm Studio state/mode/DataModels for Projekkuy before any exploration."
+}
