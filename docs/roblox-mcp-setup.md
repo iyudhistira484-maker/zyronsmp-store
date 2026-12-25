@@ -194,8 +194,10 @@ Installed project-locally (start a **new** agent session to pick them up):
 - `.claude/skills/` — Claude Code
 - `.agents/skills/` — Codex, Cursor, Gemini CLI, Copilot, OpenCode, and other Agent-Skills clients
 
-24 skills: Roblox's official `roblox-get-started` (guided Studio connection/setup) plus the
-23 from [EL4CTEO/roblox-skills](https://github.com/EL4CTEO/roblox-skills)
+31 skills: Roblox's official `roblox-get-started` (guided Studio connection/setup) plus the
+23 from [EL4CTEO/roblox-skills](https://github.com/EL4CTEO/roblox-skills), plus targeted
+builder skills — `roblox-3d-model`, `roblox-map`, `roblox-texture-gen` (SyphoDev),
+`studify` (RoClicks), and `roblox-vfx`, `roblox-gamepasses`, `roblox-audit` (nonlooped)
 (Luau, architecture, networking, security, code review, DataStores, monetization,
 analytics/liveops, Open Cloud, game systems, characters/animation, NPC AI, physics, input,
 UI, audio, world building, text chat, performance, teleport/matchmaking, testing, tooling,

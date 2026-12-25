@@ -5,11 +5,11 @@ Roblox project with AI tooling fully installed:
 - **Roblox Studio MCP server** — Roblox Studio's official built-in MCP server registered for
   Claude Code, Cursor, VS Code, Codex, and Gemini CLI, so an AI assistant can explore your open
   place, read/edit scripts, run Luau, playtest, read the Output, and capture screenshots.
-- **24 Roblox agent skills** — installed project-locally for Claude Code (`.claude/skills/`) and
+- **31 Roblox agent skills** — installed project-locally for Claude Code (`.claude/skills/`) and
   for Codex/Cursor/etc. (`.agents/skills/`):
   the official Roblox `roblox-get-started` setup skill plus the 23-skill
   [EL4CTEO/roblox-skills](https://github.com/EL4CTEO/roblox-skills) pack
-  (Luau, architecture, networking, security, DataStores, monetization, UI, testing, tooling, …).
+  (Luau, architecture, networking, security, DataStores, monetization, UI, testing, tooling, …), plus targeted builder skills for 3D models, maps, stud-style building, VFX, gamepasses, and audits.
   See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for sources and licenses.
 
 > The MCP server itself ships **inside Roblox Studio** (since March 2026) — there is nothing
@@ -79,7 +79,7 @@ if Studio tools appear twice, remove the hand-added `Roblox_Studio` entry
 | `tools/roblox-studio-mcp.mjs` | Cross-platform launcher: finds `StudioMCP` (macOS) / `mcp.bat` (Windows) and proxies stdio. Override with `ROBLOX_STUDIO_MCP_PATH` |
 | `scripts/setup-roblox-mcp.mjs` (+ `.sh` / `.ps1` wrappers) | `--check` status report, `--dry-run` preview, default: register the server with all clients above |
 | `scripts/roblox-mcp-bridge.mjs`, `.arena-mcp/queue/` + `results/` | Cloud-agent bridge: Arena queues MCP calls in git, this script (your PC, approval prompt) runs them in Studio and commits results back. See [docs/arena-mcp-bridge.md](docs/arena-mcp-bridge.md) |
-| `.claude/skills/`, `.agents/skills/` | 24 skills each — start a new agent session so they are discovered |
+| `.claude/skills/`, `.agents/skills/` | 31 skills each — start a new agent session so they are discovered |
 | `default.project.json`, `src/` | Optional [Rojo](https://rojo.space) layout (`src/server`, `src/client`, `src/shared`) if you prefer file-based sync over editing inside Studio via MCP |
 
 ## Skills included
@@ -90,6 +90,8 @@ if Studio tools appear twice, remove the hand-added `Roblox_Studio` entry
 `roblox-characters-animation` · `roblox-npc-ai` · `roblox-physics` · `roblox-input` · `roblox-ui` ·
 `roblox-audio` · `roblox-world-building` · `roblox-text-chat` · `roblox-performance` ·
 `roblox-teleport-matchmaking` · `roblox-testing` · `roblox-tooling` · `roblox-studio-mcp`
+
+Plus builder skills: `roblox-3d-model`, `roblox-map`, `roblox-texture-gen` (SyphoDev — skills by [SyphoDev on YouTube](https://www.youtube.com/@SyphoDev)), `studify` (RoClicks), `roblox-vfx`, `roblox-gamepasses`, `roblox-audit` (nonlooped). Sources and licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) §§3–5.
 
 ## Commands
 
