@@ -1,0 +1,12 @@
+{
+  "tool": "search_game_tree",
+  "arguments": {
+    "studio_id": "69f83387-4ecb-49cc-b895-7e44f6bb2b68",
+    "datamodel_type": "Edit",
+    "path": "Workspace.ZyronStore",
+    "max_depth": 2,
+    "head_limit": 100
+  },
+  "requested_by": "arena-agent",
+  "note": "Read-only verify ZyronStore after 0016."
+}
