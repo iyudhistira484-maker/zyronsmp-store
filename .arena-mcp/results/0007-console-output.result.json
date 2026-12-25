@@ -1,0 +1,17 @@
+{
+  "id": "0007-console-output",
+  "tool": "get_console_output",
+  "status": "ok",
+  "requested_by": "arena-agent",
+  "note": "Read-only: current Studio Output/console, to see any existing errors in the place.",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "DataModel Loading https://assetdelivery.roblox.com/v1/asset/?id=95206881&version=72\n'CoreStudioService' is not a valid Service name\nStack Begin\nScript 'user_AI-CODING-AGENTqq.rbxmx.AI-CODING-AGENT.Main.server', Line 4\nStack End\n'CoreStudioService' is not a valid Service name\nStack Begin\nScript 'user_AI-coding-agent.rbxmx.AI-CODING-AGENT.Main.server', Line 4\nStack End\nuser_Ai_Coding_Agent.rbxmx.Ai_Coding_Agent.Main.server:88: Expected identifier when parsing expression, got '='\n'CoreStudioService' is not a valid Service name\nStack Begin\nScript 'user_AI-CODING-AGENT111.rbxmx.AI-CODING-AGENT.Main.server', Line 4\nStack End\n'CoreStudioService' is not a valid Service name\nStack Begin\nScript 'user_Main.rbxmx.Main.server', Line 4\nStack End\nContentId: rbxassetid://203785492 failed due to: Asset type does not match requested type\nLETDAkenz joined live editing session.\n'CoreStudioService' is not a valid Service name\nStack Begin\nScript 'user_AI-CODING-AGENT111.rbxmx.AI-CODING-AGENT.Main.server', Line 4\nStack End\n'CoreStudioService' is not a valid Service name\nStack Begin\nScript 'user_AI-CODING-AGENTqq.rbxmx.AI-CODING-AGENT.Main.server', Line 4\nStack End\nuser_Ai_Coding_Agent.rbxmx.Ai_Coding_Agent.Main.server:88: Expected identifier when parsing expression, got '='\n'CoreStudioService' is not a valid Service name\nStack Begin\nScript 'user_Main.rbxmx.Main.server', Line 4\nStack End\n'CoreStudioService' is not a valid Service name\nStack Begin\nScript 'user_AI-coding-agent.rbxmx.AI-CODING-AGENT.Main.server', Line 4\nStack End\nContentId: rbxassetid://203785492 failed due to: Asset type does not match requested type"
+      }
+    ],
+    "isError": false
+  },
+  "finished_at": "2026-12-25T04:45:24.656Z"
+}

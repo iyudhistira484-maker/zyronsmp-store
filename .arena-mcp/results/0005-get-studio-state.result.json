@@ -1,0 +1,17 @@
+{
+  "id": "0005-get-studio-state",
+  "tool": "get_studio_state",
+  "status": "ok",
+  "requested_by": "arena-agent",
+  "note": "Read-only: confirm Studio state/mode/DataModels for Projekkuy before any exploration.",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "- Current Studio Mode: Edit\n- Available DataModels: Edit\n- Focused DataModel in the viewport: Edit\n- Server memory usage: 427MB."
+      }
+    ],
+    "isError": false
+  },
+  "finished_at": "2026-12-25T04:45:22.232Z"
+}
