@@ -1,0 +1,17 @@
+{
+  "id": "0014-console-after-build",
+  "tool": "get_console_output",
+  "status": "tool_error",
+  "requested_by": "arena-agent",
+  "note": "Read-only: console after build (check 0012 produced no Luau errors; ignore pre-existing AI-plugin script noise).",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "No Roblox Studio instances are connected. Ask the user to confirm that Studio is running with a place open and the MCP server enabled in Assistant settings."
+      }
+    ],
+    "isError": true
+  },
+  "finished_at": "2026-12-25T04:56:23.212Z"
+}

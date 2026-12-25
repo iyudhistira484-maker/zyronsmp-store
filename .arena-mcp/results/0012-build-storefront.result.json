@@ -1,0 +1,17 @@
+{
+  "id": "0012-build-storefront",
+  "tool": "execute_luau",
+  "status": "tool_error",
+  "requested_by": "arena-agent",
+  "note": "WRITE Phase 1: build ZyronStore model in Workspace (deck/walls/posts/counter/roof/awning/sign/crates/lanterns) centered (0,-18) facing spawn. Idempotent: destroys old ZyronStore first. Source: .arena-mcp/builds/0012-storefront-phase1.luau",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "No Roblox Studio instances are connected. Ask the user to confirm that Studio is running with a place open and the MCP server enabled in Assistant settings."
+      }
+    ],
+    "isError": true
+  },
+  "finished_at": "2026-12-25T04:56:23.204Z"
+}
