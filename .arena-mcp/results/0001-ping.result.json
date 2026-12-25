@@ -1,0 +1,17 @@
+{
+  "id": "0001-ping",
+  "tool": "list_roblox_studios",
+  "status": "ok",
+  "requested_by": "arena-agent",
+  "note": "Smoke test: first end-to-end check that the bridge can reach Studio's MCP server. Reply should name the open place(s); use its studio_id in later calls.",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"studios\":[]}"
+      }
+    ],
+    "isError": false
+  },
+  "finished_at": "2026-12-25T04:33:55.440Z"
+}
