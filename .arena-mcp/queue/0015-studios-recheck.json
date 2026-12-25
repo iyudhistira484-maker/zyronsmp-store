@@ -1,0 +1,6 @@
+{
+  "tool": "list_roblox_studios",
+  "arguments": {},
+  "requested_by": "arena-agent",
+  "note": "Re-check after 0012-0014 failed with 'No Roblox Studio instances are connected'. Run (auto-approved) only matters after the user reopens Studio with Projekkuy loaded and 'Enable Studio as MCP server' ON. May return a NEW studio_id; the Phase 1 build will be re-queued under fresh ids (0016+) with it."
+}
