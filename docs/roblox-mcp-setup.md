@@ -14,6 +14,25 @@ Studio setup: <https://create.roblox.com/docs/studio/setup>
 > archived community server) are a different, unofficial bridge — this repo only wires up
 > Roblox's built-in one.
 
+### Which AI can connect — and which cannot
+
+The MCP server is a **local stdio process on the same machine as Roblox Studio**, so the AI
+client must run on that same Windows/macOS machine:
+
+- ✅ **Can connect:** Claude Code, Codex, Cursor, VS Code, Gemini CLI, Claude Desktop,
+  ChatGPT desktop — installed locally next to Studio (that's what `npm run mcp:setup` registers).
+- ❌ **Cannot connect:** cloud / sandbox agents such as Arena, claude.ai web, ChatGPT web,
+  or a Linux CI box. They run on a separate Linux machine in the cloud: they cannot see your
+  PC, your `localhost`, or a Studio session, and there is no Roblox connector for them.
+  (Don't tunnel the MCP server to the internet to work around this — anyone who reaches it
+  could edit your place, and the official server is local-only by design.)
+
+A cloud agent like Arena is still useful **without** a live connection, via this loop:
+the agent writes Luau/files in this repo → you pull on your PC and sync with
+[Rojo](https://rojo.space) into Studio (or paste a script) → you playtest and paste the
+Output/errors back → the agent fixes the code. For direct, live control of Studio
+(`list_roblox_studios`, `execute_luau`, playtest, screenshots), use a local client above.
+
 ## 1. Enable it in Studio (you must do this part yourself)
 
 1. Install the **latest Roblox Studio** (Windows or macOS — Studio does not run on Linux)
