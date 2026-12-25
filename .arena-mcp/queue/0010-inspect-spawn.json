@@ -1,0 +1,6 @@
+{
+  "tool": "inspect_instance",
+  "arguments": { "studio_id": "69f83387-4ecb-49cc-b895-7e44f6bb2b68", "path": "Workspace.SpawnLocation" },
+  "requested_by": "arena-agent",
+  "note": "Read-only: SpawnLocation properties/position so the upcoming storefront build is placed relative to spawn. Args guessed (studio_id+path); tool_error is fine/informative."
+}

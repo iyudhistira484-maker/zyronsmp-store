@@ -1,0 +1,6 @@
+{
+  "tool": "list_roblox_skills",
+  "arguments": { "studio_id": "69f83387-4ecb-49cc-b895-7e44f6bb2b68" },
+  "requested_by": "arena-agent",
+  "note": "Read-only: enumerate Roblox's built-in Studio skills catalog (the 'install skills' step on the Studio side). Args guessed as studio_id; tool_error is fine/informative."
+}

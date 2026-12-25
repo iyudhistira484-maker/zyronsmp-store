@@ -1,0 +1,6 @@
+{
+  "tool": "get_best_practices",
+  "arguments": { "studio_id": "69f83387-4ecb-49cc-b895-7e44f6bb2b68" },
+  "requested_by": "arena-agent",
+  "note": "Read-only: fetch Studio's best-practices guidance so subsequent builds follow it. Args guessed as studio_id; tool_error is fine/informative."
+}
